@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alpha-engine"
+version = "0.1.0"
+description = "End-to-end quantitative equity strategy: alpha factors, LightGBM LambdaRank ranking, dollar-neutral long-short backtesting, and performance reporting."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Harsita Sarma" }]
+
+dependencies = [
+    "pandas",
+    "numpy",
+    "scipy",
+    "yfinance",
+    "lightgbm",
+    "scikit-learn",
+    "joblib",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "mypy"]
+
+[tool.setuptools.packages.find]
+include = ["alpha_engine*"]
+
+[tool.mypy]
+python_version = "3.9"
+ignore_missing_imports = true
